@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo-loja">
+<a href="index.html" style="color:#111;text-decoration:none;font-weight:800">← Voltar</a>
+<div class="carrinho-topo">🛒 <b id="contador-carrinho">0</b></div>
+</header>
+<main class="pagina-produto">
+<section>
+<div class="galeria-principal"><img id="foto-principal" src="" alt=""></div>
+<div class="miniaturas" id="miniaturas"></div>
+</section>
+<section class="detalhe-card">
+<span class="categoria" id="categoria-produto">ROUPAS</span>
+<h1 id="nome-produto">Carregando...</h1>
+<p class="marca-detalhe" id="marca-produto"></p>
+<span class="preco-antigo" id="preco-antigo-produto"></span>
+<span class="preco" id="preco-produto"></span>
+<div class="linha-final"><span class="estoque" id="estoque-produto"><i></i> Carregando...</span><span class="frete">Frete grátis</span></div>
+<div class="estoque-total" id="estoque-total"></div>
+<div id="bloco-cor"><div class="seletor-titulo">COR</div><div class="seletor seletor-cor" id="cores-produto"></div></div>
+<div id="bloco-tamanho"><div class="seletor-titulo">TAMANHO</div><div class="seletor" id="tamanhos-produto"></div></div>
+<div id="bloco-numero" style="display:none"><div class="seletor-titulo">NÚMERO</div><div class="seletor" id="numeros-produto"></div></div>
+<div id="bloco-acabamento" style="display:none">
+<div class="seletor-titulo">ACABAMENTO</div>
+<div class="seletor" id="acabamentos-produto">
+<button data-acab="Dourado">Dourado <span class="qtd" id="qtd-dourado"></span></button>
+<button data-acab="Prata">Prata <span class="qtd" id="qtd-prata"></span></button>
+</div>
+</div>
+<div class="aviso-selecao" id="aviso-selecao">Carregando estoque da planilha...</div>
+<div class="swipe-add" id="swipe-produto" style="opacity:0.4;pointer-events:none">
+<div class="swipe-fill"></div>
+<div class="swipe-thumb">🛒</div>
+<span class="swipe-text"><b>>>></b> Add to Cart</span>
+<span class="swipe-success">✓ Adicionado!</span>
+</div>
+<div class="descricao-box">
+<h3>Descrição</h3>
+<p id="descricao-produto"></p>
+<div class="lista-detalhes" id="detalhes-produto">
+<div><span>Categoria</span><span id="det-categoria"></span></div>
+<div><span>Marca</span><span id="det-marca"></span></div>
+<div><span>Estoque</span><span id="det-estoque"></span></div>
+</div>
+<button class="btn-compre-verde" id="btn-compre-agora">COMPRE AGORA →</button>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+function lerSalvo(){ try{ const raw = sessionStorage.getItem('produto_atual'); if(!raw) return ''; try{ const o=JSON.parse(raw); return o.slug||o.produto||''; }catch(e){ return raw; } }catch(e){ return ''; } }
+let slug = normalizar(params.get('produto') || lerSalvo() || '');
+let p=null, estoquePlanilha=[], corSel=null, tamSel=null, numSel=null, acabSel=null, carregandoEstoque=true;
+const coresBox=document.getElementById('cores-produto'), tamBox=document.getElementById('tamanhos-produto'), numBox=document.getElementById('numeros-produto');
+const aviso=document.getElementById('aviso-selecao'), estoqueEl=document.getElementById('estoque-produto'), estoqueTotalEl=document.getElementById('estoque-total');
+const swipe=document.getElementById('swipe-produto');
+function formatarPreco(v){
+  if(!v) return '';
+  const s=String(v).trim();
+  if(s.includes('R$')) return s;
+  const n=Number(String(s).replace(',','.'));
+  if(!isNaN(n)) return 'R$ '+n.toFixed(2).replace('.',',');
+  return s;
+}
+function montarTela(){
+  document.title=p.nome;
+  document.getElementById('nome-produto').textContent=p.nome;
+  document.getElementById('marca-produto').textContent=p.marca||'';
+  document.getElementById('categoria-produto').textContent=(p.categoria_exibir||p.categoria||'ROUPAS').toUpperCase();
+  document.getElementById('preco-produto').textContent=formatarPreco(p.preco);
+  document.getElementById('preco-antigo-produto').textContent=p.preco_antigo?formatarPreco(p.preco_antigo):'';
+  document.getElementById('descricao-produto').textContent=p.descricao||'';
+  document.getElementById('det-categoria').textContent=p.categoria_exibir||p.categoria||'';
+  document.getElementById('det-marca').textContent=p.marca||'';
+  const fotoPrincipal=document.getElementById('foto-principal'), miniBox=document.getElementById('miniaturas');
+  miniBox.innerHTML=''; const fotos=p.fotos||[p.img]; fotoPrincipal.src=fotos[0]||'';
+  fotos.forEach((foto,i)=>{ const img=document.createElement('img'); img.src=foto; if(i===0) img.classList.add('ativa'); img.onclick=()=>{ fotoPrincipal.src=foto; miniBox.querySelectorAll('img').forEach(m=>m.classList.remove('ativa')); img.classList.add('ativa'); }; miniBox.appendChild(img); });
+  if(p.tipo==='tenis') document.getElementById('bloco-numero').style.display='block';
+  if(p.tipo==='acessorio-metal') document.getElementById('bloco-acabamento').style.display='block';
+  coresBox.innerHTML=''; tamBox.innerHTML='';
+  p.cores.forEach(c=>{ const b=document.createElement('button'); b.style.background=c.hex||'#ccc'; b.title=c.nome; b.innerHTML='<span class="qtd"></span>'; b.dataset.cor=c.nome; b.onclick=()=>{ coresBox.querySelectorAll('button').forEach(x=>x.classList.remove('selecionado')); b.classList.add('selecionado'); corSel=c.nome; atualizarEstoque(); }; coresBox.appendChild(b); });
+  p.tamanhos.forEach(t=>{ const b=document.createElement('button'); b.innerHTML=t+'<span class="qtd"></span>'; b.dataset.tam=t; b.onclick=()=>{ tamBox.querySelectorAll('button').forEach(x=>x.classList.remove('selecionado')); b.classList.add('selecionado'); tamSel=t; atualizarEstoque(); }; tamBox.appendChild(b); });
+  for(let n=34;n<=44;n++){ const b=document.createElement('button'); b.innerHTML=n+'<span class="qtd"></span>'; b.dataset.num=String(n); b.onclick=()=>{ numBox.querySelectorAll('button').forEach(x=>x.classList.remove('selecionado')); b.classList.add('selecionado'); numSel=String(n); atualizarEstoque(); }; numBox.appendChild(b); }
+  document.querySelectorAll('#acabamentos-produto button').forEach(b=>{ b.onclick=()=>{ document.querySelectorAll('#acabamentos-produto button').forEach(x=>x.classList.remove('selecionado')); b.classList.add('selecionado'); acabSel=b.dataset.acab; atualizarEstoque(); }; });
+  document.getElementById('btn-compre-agora').onclick=()=>{ if(!corSel||!tamSel){ alert('Escolha a cor e o tamanho primeiro'); return; } alert('Pedido: '+p.nome+' - '+corSel+' / '+tamSel); };
+}
+function getEstoque(cor,tam,acab,num){ const ach=estoquePlanilha.find(i=> chaveSolta(i.cor)===chaveSolta(cor) && chaveSolta(i.tamanho)===chaveSolta(tam) && (p.tipo!=='acessorio-metal' || chaveSolta(i.acabamento)===chaveSolta(acab)) && (p.tipo!=='tenis' || chaveSolta(i.numero)===chaveSolta(num))); return ach ? Number(ach.estoque||0) : null; }
+function getTotal(){ return estoquePlanilha.reduce((s,i)=>s+Number(i.estoque||0),0); }
+function somaPorCor(cor){ return estoquePlanilha.filter(i=>chaveSolta(i.cor)===chaveSolta(cor)).reduce((s,i)=>s+Number(i.estoque||0),0); }
+function somaPorTam(tam){ return estoquePlanilha.filter(i=>chaveSolta(i.tamanho)===chaveSolta(tam)).reduce((s,i)=>s+Number(i.estoque||0),0); }
+function travarSwipe(t){ swipe.style.opacity=t?'0.4':'1'; swipe.style.pointerEvents=t?'none':'auto'; }
+function atualizarEstoque(){
+  if(!p) return;
+  estoqueTotalEl.textContent='Total em estoque: '+getTotal()+' unidades (PLANILHA)';
+  document.getElementById('det-estoque').textContent=getTotal()+' unidades';
+  coresBox.querySelectorAll('button').forEach(b=>{ const soma=somaPorCor(b.dataset.cor); b.querySelector('.qtd').textContent=soma+' un'; b.classList.toggle('opcao-esgotada', soma===0); });
+  tamBox.querySelectorAll('button').forEach(b=>{ const soma=somaPorTam(b.dataset.tam); b.querySelector('.qtd').textContent=soma+' un'; b.classList.toggle('opcao-esgotada', soma===0); });
+  if(p.tipo==='acessorio-metal'){ ['Dourado','Prata'].forEach(a=>{ let soma=estoquePlanilha.filter(i=>chaveSolta(i.acabamento)===chaveSolta(a)).reduce((s,i)=>s+Number(i.estoque||0),0); const el=document.getElementById('qtd-'+a.toLowerCase()); if(el) el.textContent='('+soma+' un)'; }); }
+  const precisaAcab=p.tipo==='acessorio-metal', precisaNum=p.tipo==='tenis';
+  if(carregandoEstoque){ estoqueEl.innerHTML='Carregando...'; aviso.textContent='Carregando estoque da planilha...'; travarSwipe(true); return; }
+  if(!corSel || !tamSel || (precisaAcab && !acabSel) || (precisaNum && !numSel)){ estoqueEl.innerHTML='Selecione as opções para ver o estoque'; aviso.textContent='Selecione: '+(!corSel?'Cor ':'')+(!tamSel?'Tamanho ':'')+(precisaAcab&&!acabSel?'Acabamento ':'')+(precisaNum&&!numSel?'Número':''); travarSwipe(true); return; }
+  const q=getEstoque(corSel,tamSel,acabSel,numSel);
+  if(q===null){ estoqueEl.innerHTML='Variação não encontrada'; aviso.textContent='Essa variação não existe na planilha.'; travarSwipe(true); return; }
+  if(q<=0){ estoqueEl.innerHTML='● Esgotado • 0 unidades'; aviso.textContent='Essa variação está esgotada, escolha outra'; travarSwipe(true); }
+  else { estoqueEl.innerHTML='● Em estoque • '+q+' unidades'; aviso.textContent='✓ Pronto: '+corSel+' • '+tamSel+(acabSel?' • '+acabSel:'')+' • '+q+' un - Arraste para adicionar'; travarSwipe(false); }
+}
+async function carregar(){
+  carregandoEstoque=true; travarSwipe(true);
+  try{
+    const {produtos, variacoes}=await buscarDados();
+    let prod = produtos.find(x => chaveSolta(chaveProduto(x)) === chaveSolta(slug));
+    if(!prod) prod = produtos.find(x => chaveSolta(x.nome||'') === chaveSolta(slug));
+    if(!prod){ document.getElementById('nome-produto').textContent='Produto não encontrado na planilha'; carregandoEstoque=false; return; }
+    const vars = variacoesDoProduto(prod, variacoes, produtos);
+    estoquePlanilha = vars.map(v=>({ cor: pegar(v,'cor'), tamanho: pegar(v,'tamanho'), acabamento: pegar(v,'acabamento')||'', numero: pegar(v,'numero')||'', estoque: Number(v.estoque||0) }));
+    let coresUnicas=[...new Set(estoquePlanilha.map(v=>v.cor).filter(Boolean))];
+    let tamUnicos=[...new Set(estoquePlanilha.map(v=>v.tamanho).filter(Boolean))];
+    if(!coresUnicas.length && pegar(prod,'cores')){ coresUnicas = pegar(prod,'cores').split(',').map(s=>s.split(':')[0].trim()).filter(Boolean); if(!estoquePlanilha.length) estoquePlanilha = coresUnicas.map(c=>({cor:c, tamanho:tamUnicos[0]||'Único', acabamento:'', numero:'', estoque:999})); if(!tamUnicos.length) tamUnicos=['Único']; }
+    if(!tamUnicos.length && pegar(prod,'tamanhos')){ tamUnicos = pegar(prod,'tamanhos').split(',').map(s=>s.trim()).filter(Boolean); }
+    const fotosRaw=pegar(prod,'fotos','foto','img','imagem')||'';
+    const fotos=fotosRaw.split(',').map(s=>s.trim()).filter(Boolean);
+    p={ nome:pegar(prod,'nome','produto'), marca:pegar(prod,'marca'), categoria:pegar(prod,'categoria_filtro','categoria'), categoria_exibir:pegar(prod,'categoria_exibir','categoria_label','categoria'), preco:pegar(prod,'preco','preco_venda'), preco_antigo:pegar(prod,'preco_antigo'), descricao:pegar(prod,'descricao','desc'), tipo:pegar(prod,'tipo')||'', img:fotos[0]||'', fotos:fotos.length?fotos:[], cores:coresUnicas.map(n=>({nome:n, hex:pegar(prod,'cor_hex')||'#ccc'})), tamanhos:tamUnicos };
+    const coresComHex=pegar(prod,'cores');
+    if(coresComHex && coresComHex.includes('#')){ p.cores=coresComHex.split(',').map(par=>{ const [n,h]=par.split(':'); return {nome:(n||'').trim(), hex:(h||'#ccc').trim()}; }); }
+    // Se a cor veio sem hex, usa branco e preto como no exemplo verde
+    if(p.cores.length && p.cores.every(c=>!c.hex || c.hex==='#ccc')){
+      const mapaHex={branco:'#ffffff',branca:'#ffffff',preto:'#111111',preta:'#111111',cinza:'#888888',azul:'#2563eb',vermelho:'#ef4444',verde:'#22c55e',amarelo:'#eab308',rosa:'#ec4899'};
+      p.cores=p.cores.map(c=>({nome:c.nome, hex:mapaHex[chaveSolta(c.nome)]||'#ccc'}));
+    }
+    montarTela(); carregandoEstoque=false; atualizarEstoque();
+  }catch(e){ carregandoEstoque=false; document.getElementById('nome-produto').textContent='Erro ao carregar planilha'; console.log(e); }
+}
+carregar();
+const thumb=swipe.querySelector('.swipe-thumb'), fill=swipe.querySelector('.swipe-fill'), texto=swipe.querySelector('.swipe-text'), contadorEl=document.getElementById('contador-carrinho');
+let total=0, arrastando=false, startX=0, atualX=0, maxX=0;
+function calcMax(){ maxX=swipe.offsetWidth-thumb.offsetWidth-8; } calcMax(); window.addEventListener('resize',calcMax);
+function setPos(x){ atualX=Math.max(0,Math.min(x,maxX)); thumb.style.transform='translateX('+atualX+'px)'; fill.style.width=(atualX+56)+'px'; texto.style.opacity=1-(atualX/maxX)*0.8; }
+function comecar(e){ if(swipe.classList.contains('sucesso')) return; if(carregandoEstoque) return; if(!corSel || !tamSel) return; arrastando=true; startX=(e.touches?e.touches[0].clientX:e.clientX)-atualX; calcMax(); }
+function mover(e){ if(!arrastando) return; setPos((e.touches?e.touches[0].clientX:e.clientX)-startX); if(e.cancelable) e.preventDefault(); }
+function terminar(){ if(!arrastando) return; arrastando=false; if(atualX>=maxX*0.75){ setPos(maxX); swipe.classList.add('sucesso'); total++; contadorEl.textContent=total; if(navigator.vibrate) navigator.vibrate(60); setTimeout(()=>{ swipe.classList.remove('sucesso'); thumb.style.transition='transform .4s'; fill.style.transition='width .4s'; setPos(0); setTimeout(()=>{ thumb.style.transition=''; fill.style.transition=''; },400); },1000); } else { thumb.style.transition='transform .35s'; fill.style.transition='width .35s'; setPos(0); setTimeout(()=>{ thumb.style.transition=''; fill.style.transition=''; },350); } }
+thumb.addEventListener('mousedown',comecar); thumb.addEventListener('touchstart',comecar,{passive:true});
+swipe.addEventListener('mousedown',comecar); swipe.addEventListener('touchstart',comecar,{passive:true});
+window.addEventListener('mousemove',mover); window.addEventListener('touchmove',mover,{passive:false});
+window.addEventListener('mouseup',terminar); window.addEventListener('touchend',terminar);
+</script>
+</body>
+</html>

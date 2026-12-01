@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hype Supply</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo-loja">
+  <div class="topo-inner">
+    <button class="topo-acao" type="button" aria-label="Menu">☰</button>
+    <div class="logo-loja">HYPE<span>SUPPLY</span><div class="logo-sub">SUPPLY</div></div>
+    <div class="carrinho-topo">🛒 <b id="contador-carrinho">0</b></div>
+  </div>
+  <div class="busca-wrap">
+    <label class="busca">🔍 <input type="text" placeholder="Pesquisar em Hype Supply..."></label>
+  </div>
+</header>
+
+<div class="banner banner-topo">
+  <div class="banner-card">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200&q=80" alt="Moda oversized Hype Supply">
+    <div class="banner-texto">
+      <h2>SEU ESTILO.<br>DO NOSSO JEITO.</h2>
+      <p>Moda e acessórios para quem tem personalidade.</p>
+      <button class="banner-btn" onclick="document.getElementById('secoes').scrollIntoView({behavior:'smooth'})">EXPLORAR COLEÇÃO</button>
+    </div>
+  </div>
+</div>
+
+<section class="beneficios beneficios-topo">
+  <div class="beneficios-grid">
+    <div class="beneficio">
+      <div class="beneficio-ico">💳</div>
+      <div><b>PAGUE NA ENTREGA</b><p>Receba e pague na entrega.</p></div>
+    </div>
+    <div class="beneficio">
+      <div class="beneficio-ico">🚚</div>
+      <div><b>FRETE GRÁTIS</b><p>Sem cobrança de frete em todas as compras.</p></div>
+    </div>
+    <div class="beneficio">
+      <div class="beneficio-ico">📅</div>
+      <div><b>ENTREGAS NO FIM DE SEMANA</b><p>Receba também aos sábados e domingos.</p></div>
+    </div>
+    <div class="beneficio">
+      <div class="beneficio-ico">⏱️</div>
+      <div><b>ENTREGA RÁPIDA</b><p>Entrega em menos de 7 dias.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<nav class="categorias">
+  <a class="cat-item ativo" href="#secoes"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M7 3 L4 7 L4 20 L20 20 L20 7 L17 3"/><path d="M4 10 L20 10"/><path d="M12 3 L12 10"/></svg></div><span>Oversized</span></a>
+  <a class="cat-item" href="#secoes"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M12 3 L18 9 L12 21 L6 9 Z"/><path d="M6 9 L18 9"/></svg></div><span>Bijuterias</span></a>
+  <a class="cat-item" href="#secoes"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M3 8 L21 8 L21 18 L3 18 Z"/><path d="M8 8 L10 3 L14 3 L16 8"/></svg></div><span>Acessórios</span></a>
+  <a class="cat-item" href="#secoes"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7 L12 12 L16 14"/></svg></div><span>Relógios</span></a>
+  <a class="cat-item" href="#secoes"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M7 3 L4 7 L4 20 L20 20 L20 7 L17 3"/><circle cx="12" cy="13" r="3"/></svg></div><span>Camisas de time</span></a>
+  <a class="cat-item" href="#secoes"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M4 7 L12 3 L20 7 L20 20 L4 20 Z"/><path d="M9 20 L9 12 L15 12 L15 20"/></svg></div><span>Todos</span></a>
+</nav>
+
+<div id="secoes">
+  <div class="skeleton-wrap">
+    <div class="skeleton-titulo"></div>
+    <div class="skeleton-grid">
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+    </div>
+    <div class="skeleton-titulo"></div>
+    <div class="skeleton-grid">
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+      <div class="skeleton-card"><div class="skeleton-foto"></div><div class="skeleton-linha media"></div><div class="skeleton-linha curta"></div><div class="skeleton-btn"></div></div>
+    </div>
+  </div>
+</div>
+<div class="banner-sec">
+  <div class="banner-sec-card">
+    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200&q=80" alt="Coleção">
+    <div class="banner-sec-texto">
+      <h3>Drop da semana</h3>
+      <p>Novos acessórios e oversized com estoque limitado.</p>
+      <button onclick="document.getElementById('secoes').scrollIntoView({behavior:'smooth'})">Ver drop</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="#" class="ativo"><svg viewBox="0 0 24 24"><path d="M3 10 L12 3 L21 10"/><path d="M5 9 L5 20 L19 20 L19 9"/></svg><span>Início</span></a>
+  <a href="#secoes"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21 L16 16"/></svg><span>Buscar</span></a>
+  <div class="nav-centro-wrap"><div class="nav-centro"><svg viewBox="0 0 24 24"><path d="M4 7 L6 20 L18 20 L20 7"/><path d="M8 7 L8 5 A4 4 0 0 1 16 5 L16 7"/></svg></div><span>Sacola</span></div>
+  <a href="#secoes"><svg viewBox="0 0 24 24"><path d="M12 20 L4 12 A4.5 4.5 0 0 1 12 6 A4.5 4.5 0 0 1 20 12 Z"/></svg><span>Favoritos</span></a>
+  <a href="#secoes"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20 C4 16 8 14 12 14 C16 14 20 16 20 20"/></svg><span>Perfil</span></a>
+</nav>
+
+<script src="script.js"></script>
+<script>
+function formatarPreco(v){
+  if(v===undefined||v===null||v==='') return '';
+  const s=String(v).trim();
+  if(s.includes('R$')) return s;
+  const n=Number(String(s).replace(',','.'));
+  if(!isNaN(n)) return 'R$ '+n.toFixed(2).replace('.',',');
+  return s;
+}
+function qualSecao(p){
+  const cat = chaveSolta(p.categoria||'') + ' ' + chaveSolta(p.categoria_exibir||'') + ' ' + chaveSolta(p.nome||'');
+  if(cat.includes('time') || cat.includes('futebol') || cat.includes('clube')) return 'times';
+  if(cat.includes('oversized') || cat.includes('oversize')) return 'oversized';
+  if(cat.includes('biju') || cat.includes('bijuteria') || cat.includes('colar') || cat.includes('brinco') || cat.includes('pulseira') || cat.includes('anel')) return 'bijuterias';
+  if(cat.includes('acessorio') || cat.includes('bone') || cat.includes('relogio') || cat.includes('cinto') || cat.includes('bolsa') || cat.includes('oculos')) return 'acessorios';
+  return 'outros';
+}
+const SECOES = [
+  { id:'times', titulo:'⚽ Camisa de Times' },
+  { id:'oversized', titulo:'👕 Camisas Oversized' },
+  { id:'bijuterias', titulo:'💎 Bijuterias' },
+  { id:'acessorios', titulo:'🧢 Acessórios' },
+];
+function cardHtml(p){
+  const foto = (p.fotos && p.fotos[0]) || p.img || '';
+  const coresHtml = (p.cores||[]).map(c=>'<span style="background:'+(c.hex||'#ccc')+'"></span>').join('');
+  const tamHtml = (p.tamanhos||[]).map(t=>'<span>'+t+'</span>').join('');
+  return '<div class="produto-card" onclick="irParaProduto(\''+p.slug+'\')">'+
+    '<div class="produto-foto"><img src="'+foto+'" alt="'+p.nome+'" onerror="this.src=\'https://via.placeholder.com/400x400?text=Sem+Foto\'"><span class="badge-topo">NOVO</span></div>'+
+    '<div class="produto-info">'+
+      '<span class="categoria">'+(p.categoria_exibir||p.categoria||'').toUpperCase()+'</span>'+
+      '<h3>'+p.nome+'</h3>'+
+      '<p class="marca">'+(p.marca||'')+'</p>'+
+      '<div class="cores">'+coresHtml+'</div>'+
+      '<div class="tamanhos">'+tamHtml+'</div>'+
+      '<div class="precos"><span class="preco-antigo">'+formatarPreco(p.preco_antigo)+'</span><span class="preco">'+formatarPreco(p.preco)+'</span></div>'+
+      '<button class="btn-compre-agora" onclick="event.stopPropagation(); irParaProduto(\''+p.slug+'\')">COMPRE AGORA →</button>'+
+      '<div class="linha-final"><span class="estoque">● Em estoque • '+p.totalEstoque+' un</span><span class="frete">Frete grátis</span></div>'+
+    '</div></div>';
+}
+async function carregar(){
+  try{
+    const {produtos, variacoes} = await buscarDados();
+    const todos = produtos.map(prod=>{
+      const vars = variacoesDoProduto(prod, variacoes, produtos);
+      const total = vars.reduce((s,v)=>s+Number(v.estoque||0),0);
+      const coresUnicas = [...new Set(vars.map(v=>pegar(v,'cor')).filter(Boolean))];
+      const tamUnicos = [...new Set(vars.map(v=>pegar(v,'tamanho')).filter(Boolean))];
+      const fotosRaw = pegar(prod,'fotos','foto','img','imagem')||'';
+      const fotos = fotosRaw.split(',').map(s=>s.trim()).filter(Boolean);
+      let cores = coresUnicas.map(n=>({nome:n, hex:'#ccc'}));
+      const coresRaw = pegar(prod,'cores');
+      if(coresRaw && coresRaw.includes('#')){
+        cores = coresRaw.split(',').map(par=>{ const [n,h]=par.split(':'); return {nome:(n||'').trim(), hex:(h||'#ccc').trim()}; });
+      } else {
+        const mapaHex={branco:'#ffffff',branca:'#ffffff',preto:'#111111',preta:'#111111',cinza:'#888888',azul:'#2563eb',vermelho:'#ef4444',verde:'#22c55e',amarelo:'#eab308',rosa:'#ec4899'};
+        cores = cores.map(c=>({nome:c.nome, hex:mapaHex[chaveSolta(c.nome)]||'#ccc'}));
+      }
+      return {
+        nome: pegar(prod,'nome','produto'),
+        marca: pegar(prod,'marca'),
+        categoria: pegar(prod,'categoria_filtro','categoria'),
+        categoria_exibir: pegar(prod,'categoria_exibir','categoria_label','categoria'),
+        preco: pegar(prod,'preco','preco_venda'),
+        preco_antigo: pegar(prod,'preco_antigo'),
+        slug: chaveProduto(prod),
+        img: fotos[0]||'',
+        fotos: fotos,
+        cores: cores,
+        tamanhos: tamUnicos,
+        totalEstoque: total
+      };
+    });
+    const box = document.getElementById('secoes');
+    let html = '';
+    SECOES.forEach(sec=>{
+      const lista = todos.filter(p=> qualSecao(p) === sec.id);
+      if(!lista.length) return;
+      html += '<section class="secao"><div class="titulo-secao">'+sec.titulo+'<span class="ver-tudo">Ver tudo</span></div><div class="catalogo">'+ lista.map(cardHtml).join('') +'</div></section>';
+    });
+    const outros = todos.filter(p=> qualSecao(p)==='outros');
+    if(outros.length){
+      html += '<section class="secao"><div class="titulo-secao">🛍️ Outros<span class="ver-tudo">Ver tudo</span></div><div class="catalogo">'+ outros.map(cardHtml).join('') +'</div></section>';
+    }
+    if(!html) html = '<p style="padding:16px;color:#fff">Nenhum produto encontrado. Verifica a coluna categoria na planilha.</p>';
+    box.innerHTML = html;
+  }catch(e){ document.getElementById('secoes').innerHTML='<p style="padding:16px;color:#fff">Erro ao carregar planilha</p>'; console.log(e); }
+}
+carregar();
+</script>
+</body>
+</html> 
